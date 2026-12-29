@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Cake Ordering</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>SweetCart</h1>
+      <nav>
+        <button onclick="show('home')">Home</button
+        ><button onclick="show('cakes')">Cakes</button
+        ><button onclick="show('cart')">Cart</button
+        ><button onclick="show('orders')">My Orders</button
+        ><button onclick="show('admin')">Admin</button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <h2>Fresh cakes for every occasion</h2>
+          <p>Browse cakes, customize your order and choose delivery.</p>
+        </div>
+        <button onclick="show('auth')">Login / Register</button>
+      </section>
+      <section id="auth" class="page">
+        <h2>User Account</h2>
+        <div class="grid">
+          <form onsubmit="register(event)">
+            <h3>Register</h3>
+            <input name="name" placeholder="Name" required /><input
+              name="email"
+              type="email"
+              required
+            /><input name="pass" type="password" required /><button>
+              Register
+            </button>
+          </form>
+          <form onsubmit="login(event)">
+            <h3>Login</h3>
+            <input name="email" type="email" required /><input
+              name="pass"
+              type="password"
+              required
+            /><button>Login</button>
+          </form>
+        </div>
+      </section>
+      <section id="cakes" class="page">
+        <h2>Cake List</h2>
+        <div class="form">
+          <input id="search" placeholder="Search cake" /><select id="category">
+            <option value="">All categories</option>
+            <option>Birthday</option>
+            <option>Wedding</option>
+            <option>Chocolate</option>
+            <option>Fruit</option></select
+          ><input
+            id="maxPrice"
+            type="number"
+            placeholder="Maximum price"
+          /><button onclick="showCakes()">Filter</button>
+        </div>
+        <div id="cakeList" class="grid"></div>
+      </section>
+      <section id="cart" class="page">
+        <h2>My Cart</h2>
+        <div id="cartList"></div>
+        <button onclick="checkout()">Place Order</button>
+      </section>
+      <section id="orders" class="page">
+        <h2>My Orders / Shipping Status</h2>
+        <div id="orderList"></div>
+      </section>
+      <section id="admin" class="page">
+        <h2>Admin Panel</h2>
+        <form onsubmit="adminLogin(event)">
+          <input name="user" placeholder="Username" /><input
+            name="pass"
+            type="password"
+            placeholder="Password"
+          /><button>Login</button>
+        </form>
+        <div id="adminArea" class="hidden">
+          <h3>Manage Products</h3>
+          <div class="form">
+            <input id="cakeName" placeholder="Cake name" /><input
+              id="cakeCategory"
+              placeholder="Category"
+            /><input id="cakePrice" type="number" placeholder="Price" /><input
+              id="cakeDesc"
+              placeholder="Description"
+            /><button onclick="addCake()">Add Cake</button>
+          </div>
+          <div id="adminCakes"></div>
+          <h3>Manage Orders</h3>
+          <div id="adminOrders"></div>
+        </div>
+      </section>
+    </main>
+    <div id="modal" class="modal hidden">
+      <div class="modal-box">
+        <button onclick="closeModal()">X</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

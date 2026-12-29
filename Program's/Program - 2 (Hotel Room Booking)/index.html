@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayEase Hotel Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand" onclick="showPage('home')">StayEase Hotel</div>
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('rooms')">Rooms</button>
+      <button onclick="showPage('bookings')">My Bookings</button>
+      <button onclick="showPage('information')">Information</button>
+    </nav>
+    <div class="header-actions">
+      <span id="userName">Guest</span>
+      <button id="accountButton" onclick="openAccount()">Login / Register</button>
+      <button onclick="openAdmin()">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>Book a comfortable stay</h1>
+        <p>Search rooms, check availability, reserve your stay and manage bookings easily.</p>
+      </div>
+
+      <form id="searchForm" class="search-box">
+        <label>Destination
+          <input id="destination" value="Chennai" required>
+        </label>
+        <label>Check-in
+          <input id="checkIn" type="date" required>
+        </label>
+        <label>Check-out
+          <input id="checkOut" type="date" required>
+        </label>
+        <label>Guests
+          <select id="guests">
+            <option>1</option>
+            <option selected>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </label>
+        <button type="submit">Search Rooms</button>
+      </form>
+
+      <h2 class="section-title">Our Room Types</h2>
+      <div id="featuredRooms" class="room-grid"></div>
+    </section>
+
+    <section id="rooms" class="page">
+      <h1>Available Rooms</h1>
+      <p id="searchSummary">Choose a room for your stay.</p>
+      <div id="allRooms" class="room-grid"></div>
+    </section>
+
+    <section id="bookings" class="page">
+      <h1>My Booking History</h1>
+      <div id="bookingList"></div>
+    </section>
+
+    <section id="information" class="page">
+      <h1>Guest Information</h1>
+      <div class="info-layout">
+        <div class="info-menu">
+          <button onclick="showInfo('roomInfo')">Room Information</button>
+          <button onclick="showInfo('aboutInfo')">About Us</button>
+          <button onclick="showInfo('contactInfo')">Contact Us</button>
+          <button onclick="showInfo('faqInfo')">Customer Service Q&A</button>
+          <button onclick="showInfo('travelInfo')">Local Travel Guide</button>
+          <button onclick="showInfo('privacyInfo')">Privacy Policy</button>
+        </div>
+        <div class="info-content">
+          <article id="roomInfo" class="info-article"></article>
+          <article id="aboutInfo" class="info-article hidden"></article>
+          <article id="contactInfo" class="info-article hidden"></article>
+          <article id="faqInfo" class="info-article hidden"></article>
+          <article id="travelInfo" class="info-article hidden"></article>
+          <article id="privacyInfo" class="info-article hidden"></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="page">
+      <h1>Administrator Dashboard</h1>
+      <div class="admin-tabs">
+        <button onclick="showAdminTab('rooms')">Rooms & Prices</button>
+        <button onclick="showAdminTab('bookings')">Bookings</button>
+        <button onclick="showAdminTab('pages')">Static Pages</button>
+      </div>
+      <div id="adminRooms" class="admin-panel"></div>
+      <div id="adminBookings" class="admin-panel hidden"></div>
+      <div id="adminPages" class="admin-panel hidden"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>StayEase Hotel Booking - Internet Programming Lab Practical</p>
+  </footer>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close-button" onclick="closeModal()">X</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>GlowBeauty Appointment Booking</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>GlowBeauty Parlour</h1>
+      <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('services')">Services</button>
+        <button onclick="showPage('calendar')">Reservation Calendar</button>
+        <button onclick="showPage('account')">My Account</button>
+        <button onclick="showPage('staff')">Staff / Admin</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <h2>Book your beauty appointment</h2>
+          <p>
+            Choose a service, stylist, date and time. View available slots and
+            manage your reservations.
+          </p>
+        </div>
+        <button onclick="showPage('auth')">Login / Register</button>
+        <button onclick="showPage('calendar')">Book Appointment</button>
+      </section>
+
+      <section id="auth" class="page">
+        <h2>Customer Account</h2>
+        <div class="grid">
+          <form onsubmit="register(event)">
+            <h3>Register</h3>
+            <input name="name" placeholder="Full name" required />
+            <input name="phone" placeholder="Phone number" required />
+            <input name="email" type="email" placeholder="Email" required />
+            <input
+              name="pass"
+              type="password"
+              placeholder="Password"
+              required
+            />
+            <button>Register</button>
+          </form>
+          <form onsubmit="login(event)">
+            <h3>Login</h3>
+            <input name="email" type="email" placeholder="Email" required />
+            <input
+              name="pass"
+              type="password"
+              placeholder="Password"
+              required
+            />
+            <button>Login</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="services" class="page">
+        <h2>Beauty Services</h2>
+        <div id="serviceList" class="grid"></div>
+      </section>
+
+      <section id="calendar" class="page">
+        <h2>Reservation Calendar</h2>
+        <p>
+          Select a date to view available hours. Unavailable hours are locked.
+        </p>
+        <div class="form">
+          <label>Date<input id="bookingDate" type="date" /></label>
+          <label>Service<select id="serviceSelect"></select></label>
+          <label>Stylist<select id="stylistSelect"></select></label>
+        </div>
+        <div id="timeSlots" class="slots"></div>
+        <div id="bookingDetails"></div>
+      </section>
+
+      <section id="account" class="page">
+        <h2>My Personal Account</h2>
+        <div id="profile"></div>
+        <h3>Upcoming Reservations</h3>
+        <div id="upcoming"></div>
+        <h3>Reservation History</h3>
+        <div id="history"></div>
+        <h3>Customer Feedback</h3>
+        <textarea
+          id="feedbackText"
+          placeholder="Share your experience"
+        ></textarea>
+        <button onclick="sendFeedback()">Submit Feedback</button>
+        <div id="feedbackResult"></div>
+      </section>
+
+      <section id="staff" class="page">
+        <h2>Salon Manager / Staff Login</h2>
+        <form onsubmit="staffLogin(event)">
+          <input name="user" placeholder="Username" />
+          <input name="pass" type="password" placeholder="Password" />
+          <button>Login</button>
+        </form>
+        <p>Demo login: admin / admin123</p>
+        <div id="staffArea" class="hidden">
+          <h3>Staff Dashboard</h3>
+          <button onclick="showStaffTab('calendar')">
+            Reservations Calendar
+          </button>
+          <button onclick="showStaffTab('add')">Add Reservation</button>
+          <button onclick="showStaffTab('services')">Manage Services</button>
+          <button onclick="showStaffTab('feedback')">Customer Feedback</button>
+          <div id="staffCalendar" class="admin-panel"></div>
+          <div id="staffAdd" class="admin-panel hidden"></div>
+          <div id="staffServices" class="admin-panel hidden"></div>
+          <div id="staffFeedback" class="admin-panel hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>GlowBeauty Parlour - Internet Programming Lab Practical</p>
+    </footer>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-box">
+        <button onclick="closeModal()">X</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

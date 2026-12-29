@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Library Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>College Library</h1>
+      <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('catalog')">Catalog</button>
+        <button onclick="showPage('contact')">Contact</button>
+        <button id="loginNav" onclick="showPage('auth')">
+          Login / Register
+        </button>
+        <button id="dashboardNav" class="hidden" onclick="openDashboard()">
+          Dashboard
+        </button>
+        <button id="logoutNav" class="hidden" onclick="logout()">Logout</button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <h2>Library Management System</h2>
+          <p>
+            Search the catalog, borrow books, track due dates and fines, access
+            year/semester materials, and manage all library operations from one
+            place.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Students</h3>
+            <p>
+              Register, search books, view details, check borrow history, fines,
+              profile, and download study materials.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Librarian Admin</h3>
+            <p>
+              Add/update/delete books, issue and return books, calculate fines,
+              and manage study materials.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Continuous Tracking</h3>
+            <p>
+              Availability, issue dates, expiry dates, returned status, fines,
+              and material records are stored locally.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog" class="page">
+        <h2>Book Catalog</h2>
+        <div class="search-row">
+          <input
+            id="catalogSearch"
+            placeholder="Search by title, author, category or ISBN"
+          /><button onclick="showCatalog()">Search</button>
+        </div>
+        <div id="catalogGrid" class="book-grid"></div>
+      </section>
+
+      <section id="auth" class="page">
+        <div class="auth card">
+          <div class="tabs">
+            <button id="loginTab" class="active" onclick="authTab('login')">
+              Login</button
+            ><button id="registerTab" onclick="authTab('register')">
+              Register
+            </button>
+          </div>
+          <div id="loginForm">
+            <h2>Login</h2>
+            <input id="loginUser" placeholder="Username" /><input
+              id="loginPass"
+              type="password"
+              placeholder="Password"
+            />
+            <button onclick="login()">Login</button>
+            <p class="muted">Admin: admin / admin123</p>
+          </div>
+          <div id="registerForm" class="hidden">
+            <h2>Student Registration</h2>
+            <input id="regName" placeholder="Full name" /><input
+              id="regUser"
+              placeholder="Username"
+            /><input id="regEmail" type="email" placeholder="Email" /><input
+              id="regPass"
+              type="password"
+              placeholder="Password"
+            />
+            <button onclick="register()">Register</button>
+          </div>
+          <p id="authMessage"></p>
+        </div>
+      </section>
+
+      <section id="student" class="page">
+        <h2 id="studentWelcome">Student Dashboard</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="stat" id="studentBorrowed">0</span>
+            <p>Currently Borrowed</p>
+          </div>
+          <div class="card">
+            <span class="stat" id="studentFine">₹0</span>
+            <p>Outstanding Fine</p>
+          </div>
+          <div class="card">
+            <span class="stat" id="studentHistoryCount">0</span>
+            <p>Total Borrow Records</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Search Books</h3>
+          <div class="search-row">
+            <input
+              id="studentSearch"
+              placeholder="Search title or author"
+            /><button onclick="studentSearch()">Search</button>
+          </div>
+          <div id="studentResults"></div>
+        </div>
+        <div class="panel">
+          <h3>My Borrow History</h3>
+          <div id="history" class="table-wrap"></div>
+        </div>
+        <div class="panel">
+          <h3>Study Materials</h3>
+          <select id="materialYear">
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option></select
+          ><select id="materialSem">
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option></select
+          ><button onclick="searchMaterials()">Search Materials</button>
+          <div id="materialResults"></div>
+        </div>
+        <div class="panel">
+          <h3>My Profile</h3>
+          <div id="profile"></div>
+        </div>
+      </section>
+
+      <section id="admin" class="page">
+        <h2>Administrator Dashboard</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="stat" id="adminBooks">0</span>
+            <p>Book Titles</p>
+          </div>
+          <div class="card">
+            <span class="stat" id="adminIssued">0</span>
+            <p>Currently Issued</p>
+          </div>
+          <div class="card">
+            <span class="stat" id="adminFine">₹0</span>
+            <p>Outstanding Fines</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Add Book</h3>
+          <div class="grid">
+            <input id="bookTitle" placeholder="Book title" /><input
+              id="bookAuthor"
+              placeholder="Author"
+            /><input id="bookCategory" placeholder="Category" /><input
+              id="bookIsbn"
+              placeholder="ISBN"
+            /><input
+              id="bookCopies"
+              type="number"
+              min="1"
+              placeholder="Copies"
+            /><input id="bookYear" placeholder="Publication year" />
+          </div>
+          <button onclick="addBook()">Add Book</button>
+        </div>
+        <div class="panel">
+          <h3>Manage Inventory</h3>
+          <div id="inventory" class="table-wrap"></div>
+        </div>
+        <div class="panel">
+          <h3>Issue / Return Book</h3>
+          <input id="issueUser" placeholder="Student username" /><input
+            id="issueBook"
+            placeholder="Book ID"
+          /><button onclick="issueBook()">Issue Book</button
+          ><button class="secondary" onclick="returnBook()">Return Book</button>
+        </div>
+        <div class="panel">
+          <h3>Borrow Records & Fines</h3>
+          <div id="adminRecords" class="table-wrap"></div>
+        </div>
+        <div class="panel">
+          <h3>Add Study Material</h3>
+          <div class="grid">
+            <input id="matName" placeholder="Material name" /><input
+              id="matYear"
+              type="number"
+              min="1"
+              max="4"
+              placeholder="Year"
+            /><input
+              id="matSem"
+              type="number"
+              min="1"
+              max="8"
+              placeholder="Semester"
+            /><input id="matLink" placeholder="PDF URL or data link" />
+          </div>
+          <button onclick="addMaterial()">Add Material</button>
+        </div>
+        <div class="panel">
+          <h3>View / Update Materials</h3>
+          <div id="adminMaterials" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="page">
+        <div class="auth card">
+          <h2>Contact Library</h2>
+          <input id="contactName" placeholder="Your name" /><input
+            id="contactEmail"
+            type="email"
+            placeholder="Email"
+          /><textarea id="contactMessage" placeholder="Your message"></textarea
+          ><button onclick="sendContact()">Send Message</button>
+          <p id="contactStatus"></p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      College Library Management System • Local demonstration using browser
+      storage
+    </footer>
+
+    <div id="bookModal" class="modal">
+      <div class="modal-box">
+        <button class="danger right" onclick="closeModal()">Close</button>
+        <div id="bookDetail"></div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

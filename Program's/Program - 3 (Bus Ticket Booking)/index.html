@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Bus Ticket Booking</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>CityBus Booking</h1>
+      <nav>
+        <button onclick="show('home')">Home</button
+        ><button onclick="show('search')">Search Bus</button
+        ><button onclick="show('my')">My Tickets</button
+        ><button onclick="show('admin')">Admin</button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <h2>Travel comfortably by bus</h2>
+          <p>Search routes, select seats and book tickets.</p>
+        </div>
+        <button onclick="show('auth')">Login / Register</button>
+      </section>
+      <section id="auth" class="page">
+        <h2>User Account</h2>
+        <div class="grid">
+          <form onsubmit="register(event)">
+            <h3>Register</h3>
+            <input name="name" placeholder="Name" required /><input
+              name="email"
+              type="email"
+              placeholder="Email"
+              required
+            /><input
+              name="pass"
+              type="password"
+              placeholder="Password"
+              required
+            /><button>Register</button>
+          </form>
+          <form onsubmit="login(event)">
+            <h3>Login</h3>
+            <input
+              name="email"
+              type="email"
+              placeholder="Email"
+              required
+            /><input
+              name="pass"
+              type="password"
+              placeholder="Password"
+              required
+            /><button>Login</button>
+          </form>
+        </div>
+      </section>
+      <section id="search" class="page">
+        <h2>Search Buses</h2>
+        <div class="form">
+          <input id="from" placeholder="From" /><input
+            id="to"
+            placeholder="To"
+          /><input id="date" type="date" /><button onclick="searchBus()">
+            Search
+          </button>
+        </div>
+        <div id="busList"></div>
+      </section>
+      <section id="my" class="page">
+        <h2>My Booking History</h2>
+        <div id="tickets"></div>
+      </section>
+      <section id="admin" class="page">
+        <h2>Admin Panel</h2>
+        <p>Login: admin / admin123</p>
+        <form onsubmit="adminLogin(event)">
+          <input name="user" placeholder="Username" /><input
+            name="pass"
+            type="password"
+            placeholder="Password"
+          /><button>Login</button>
+        </form>
+        <div id="adminArea" class="hidden">
+          <h3>Bus Schedule</h3>
+          <div class="form">
+            <input id="busName" placeholder="Bus name" /><input
+              id="busRoute"
+              placeholder="Route"
+            /><input id="busTime" type="time" /><input
+              id="busSeats"
+              type="number"
+              placeholder="Seats"
+            /><button onclick="addBus()">Add Bus</button>
+          </div>
+          <div id="adminBuses"></div>
+          <h3>Reports</h3>
+          <button onclick="report()">Generate Booking Report</button>
+          <div id="report"></div>
+          <h3>News / Comments</h3>
+          <input id="newsText" placeholder="News" /><button onclick="addNews()">
+            Add News
+          </button>
+          <div id="news"></div>
+        </div>
+      </section>
+    </main>
+    <div id="modal" class="modal hidden">
+      <div class="modal-box">
+        <button onclick="closeModal()">X</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

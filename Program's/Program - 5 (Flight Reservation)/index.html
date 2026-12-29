@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Flight Reservation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>SkyFly</h1>
+      <nav>
+        <button onclick="show('home')">Home</button
+        ><button onclick="show('search')">Search Flight</button
+        ><button onclick="show('tickets')">My Tickets</button
+        ><button onclick="show('feedback')">Feedback</button
+        ><button onclick="show('admin')">Admin</button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <h2>Fly anywhere</h2>
+          <p>Search flights, choose seats and print e-tickets.</p>
+        </div>
+        <button onclick="show('auth')">Login / Register</button>
+      </section>
+      <section id="auth" class="page">
+        <h2>User Account</h2>
+        <div class="grid">
+          <form onsubmit="register(event)">
+            <h3>Register</h3>
+            <input name="name" placeholder="Name" required /><input
+              name="email"
+              type="email"
+              required
+            /><input name="pass" type="password" required /><button>
+              Register
+            </button>
+          </form>
+          <form onsubmit="login(event)">
+            <h3>Login</h3>
+            <input name="email" type="email" required /><input
+              name="pass"
+              type="password"
+              required
+            /><button>Login</button>
+          </form>
+        </div>
+      </section>
+      <section id="search" class="page">
+        <h2>Search Flights</h2>
+        <div class="form">
+          <input id="from" placeholder="From" /><input
+            id="to"
+            placeholder="To"
+          /><input id="date" type="date" /><select id="class">
+            <option>Economy</option>
+            <option>Business</option></select
+          ><button onclick="searchFlight()">Search</button>
+        </div>
+        <div id="flightList"></div>
+      </section>
+      <section id="tickets" class="page">
+        <h2>My Tickets / Itinerary</h2>
+        <div id="ticketList"></div>
+      </section>
+      <section id="feedback" class="page">
+        <h2>Customer Feedback</h2>
+        <textarea id="feedbackText" placeholder="Your feedback"></textarea
+        ><button onclick="sendFeedback()">Submit</button>
+        <div id="feedbackResult"></div>
+      </section>
+      <section id="admin" class="page">
+        <h2>Admin Panel</h2>
+        <form onsubmit="adminLogin(event)">
+          <input name="user" placeholder="Username" /><input
+            name="pass"
+            type="password"
+            placeholder="Password"
+          /><button>Login</button>
+        </form>
+        <div id="adminArea" class="hidden">
+          <h3>Flight Schedule</h3>
+          <div class="form">
+            <input id="flightName" placeholder="Airline" /><input
+              id="flightRoute"
+              placeholder="Route"
+            /><input id="flightTime" type="time" /><input
+              id="flightSeats"
+              type="number"
+              placeholder="Seats"
+            /><input id="flightFare" type="number" placeholder="Fare" /><button
+              onclick="addFlight()"
+            >
+              Add Flight
+            </button>
+          </div>
+          <div id="adminFlights"></div>
+          <h3>Reports</h3>
+          <button onclick="report()">Generate Report</button>
+          <div id="report"></div>
+        </div>
+      </section>
+    </main>
+    <div id="modal" class="modal hidden">
+      <div class="modal-box">
+        <button onclick="closeModal()">X</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

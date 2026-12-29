@@ -1,0 +1,409 @@
+:root {
+  --green: #245b45;
+  --light-green: #eaf3ed;
+  --dark: #183126;
+  --white: #ffffff;
+  --gray: #65736c;
+  --border: #d7e0da;
+  --red: #b33a3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f9f8;
+  color: var(--dark);
+}
+
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--green);
+  cursor: pointer;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav button,
+.header-actions button,
+.admin-tabs button,
+.info-menu button {
+  border: 0;
+  background: transparent;
+  padding: 9px 11px;
+  cursor: pointer;
+  color: var(--dark);
+}
+
+nav button:hover,
+.header-actions button:hover,
+.admin-tabs button:hover,
+.info-menu button:hover {
+  background: var(--light-green);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-actions button {
+  background: var(--green);
+  color: var(--white);
+  border-radius: 5px;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 25px 4%;
+  min-height: 75vh;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hero {
+  background: linear-gradient(120deg, #173d2d, #4f8269);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 55px 35px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-top: 0;
+}
+
+.hero p {
+  max-width: 650px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.search-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 130px;
+}
+
+button {
+  font: inherit;
+}
+
+.search-box button,
+.room-card button,
+.modal-box button,
+.admin-panel button,
+.booking-card button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--green);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.section-title {
+  margin-top: 40px;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.room-card,
+.booking-card,
+.admin-panel,
+.info-content {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 18px;
+}
+
+.room-card h3 {
+  margin-top: 0;
+}
+
+.room-card p {
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+.room-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--green);
+}
+
+.room-card .amenities {
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.room-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.info-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 25px;
+}
+
+.info-menu {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.info-menu button {
+  text-align: left;
+  border-radius: 5px;
+}
+
+.info-article h2 {
+  margin-top: 0;
+}
+
+.info-article p,
+.info-article li {
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.admin-tabs button {
+  background: var(--light-green);
+  border-radius: 5px;
+}
+
+.admin-panel {
+  margin-bottom: 20px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.admin-table th,
+.admin-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+
+.booking-card {
+  margin-bottom: 15px;
+}
+
+.booking-card p {
+  color: var(--gray);
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  background: var(--light-green);
+  color: var(--green);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status.cancelled {
+  background: #f8dddd;
+  color: var(--red);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.modal-box {
+  background: var(--white);
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 10px;
+  padding: 25px;
+  position: relative;
+}
+
+.close-button {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  background: var(--red) !important;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.notice {
+  background: var(--light-green);
+  padding: 12px;
+  border-radius: 5px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.danger {
+  background: var(--red) !important;
+}
+
+.empty {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 35px;
+  text-align: center;
+  border-radius: 9px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--gray);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 800px) {
+  .search-box {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .info-menu {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    display: block;
+    text-align: center;
+  }
+
+  nav,
+  .header-actions {
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .hero {
+    padding: 35px 22px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .search-box,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .info-menu {
+    grid-template-columns: 1fr;
+  }
+}
